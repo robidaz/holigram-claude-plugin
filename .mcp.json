@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "holigram": {
+      "type": "http",
+      "url": "https://api.holigram.ai/mcp"
+    }
+  }
+}

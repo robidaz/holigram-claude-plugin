@@ -1,0 +1,19 @@
+{
+  "name": "holigram",
+  "displayName": "Holigram",
+  "version": "1.0.0",
+  "description": "Six skills that use the Holigram connector: what to watch tonight, dinner around your allergies, what's coming up, add something to your Holigram, this day in past years, and add to your journal.",
+  "author": {
+    "name": "Holigram",
+    "url": "https://holigram.ai"
+  },
+  "homepage": "https://holigram.ai",
+  "repository": "https://github.com/robidaz/holigram-claude-plugin",
+  "license": "MIT",
+  "keywords": ["holigram", "personal data", "vault", "journal", "recommendations", "mcp"],
+  "icon": "./icon.png",
+  "documentationUrl": "https://holigram.ai/docs/mcp",
+  "supportUrl": "https://holigram.ai/support",
+  "privacyPolicyUrl": "https://holigram.ai/privacy",
+  "termsOfServiceUrl": "https://holigram.ai/terms"
+}

@@ -1,6 +1,6 @@
 # Holigram for Claude
 
-Holigram is a personal data vault: your collections, journal, notes and facts about yourself, kept in one place you control. This plugin gives Claude six skills that work with your Holigram through the Holigram connector, so you can pick one from Claude's menu, or just ask and Claude picks the right one.
+Holigram is a personal data vault: your collections, journal, notes and facts about yourself, kept in one place you control. This plugin gives Claude seven skills that work with your Holigram through the Holigram connector, so you can pick one from Claude's menu, or just ask and Claude picks the right one.
 
 ## What you need
 
@@ -15,6 +15,7 @@ Holigram is a personal data vault: your collections, journal, notes and facts ab
 - **add-to-holigram**: adds a book, film, recipe, wine or anything else to the right collection, filling only what you said.
 - **this-day-in-past-years**: what you wrote and did on today's date in earlier years, one short paragraph per year.
 - **add-to-journal**: writes something down as a moment in your journal, in your own words.
+- **save-artifact**: makes a page, drawing or diagram and saves it into the Notes folder you name (Holigram Premium).
 
 ## Privacy
 

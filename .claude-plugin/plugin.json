@@ -11,7 +11,7 @@
   "repository": "https://github.com/robidaz/holigram-claude-plugin",
   "license": "MIT",
   "keywords": ["holigram", "personal data", "vault", "journal", "recommendations", "mcp"],
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://holigram.ai/docs/mcp",
   "supportUrl": "https://holigram.ai/support",
   "privacyPolicyUrl": "https://holigram.ai/privacy",

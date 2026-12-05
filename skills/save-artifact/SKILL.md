@@ -1,6 +1,6 @@
 ---
 name: save-artifact
-description: Makes an artifact (an HTML page, an SVG drawing or a Mermaid diagram) and saves it into the folder the user names in their Holigram Notes, or saves one already made in the conversation. Use when the user asks to create something and keep it in Holigram, or to save, upload or file an artifact, chart, page, diagram or drawing to Holigram or to a particular Notes folder.
+description: Makes an artifact (an HTML page, an SVG drawing or a Mermaid diagram) and saves it into the folder the user names in their Holigram Notes, creating that folder if it doesn't exist yet, or saves one already made in the conversation. Use when the user asks to create something and keep it in Holigram, or to save, upload or file an artifact, chart, page, diagram or drawing to Holigram or to a particular Notes folder.
 ---
 
 # Save an artifact to my Holigram
@@ -10,24 +10,25 @@ Make the artifact the user asked for and save it into the folder they chose in t
 ## What to save, and where
 
 - The artifact is what the user asked you to make with this request, or one you already made in this conversation that they point to.
-- The folder is the one the user named. If they named none, make nothing yet and reply with one question only, naming the folders step 1 finds: "Which folder should I save it to: Dashboards or Drafts?" Leave out each folder's access and don't suggest one. Every folder listed can take an artifact; where access is `read` it waits for the user's review, which is not read-only. Never create a folder.
+- The folder is the one the user named. If no folder has that name yet, create it and save into it. If they named none, make nothing yet and reply with one question only, naming the folders step 1 finds and offering a new one: "Which folder should I save it to: Dashboards, Drafts, or a new one?" Leave out each folder's access and don't suggest one. Every folder listed can take an artifact; where access is `read` it waits for the user's review, which is not read-only.
 
 ## Steps
 
 1. Call the Holigram connector's `list_notes` tool and read its `folders`. Find the folder the user named by its name or path, such as "Travel / Lisbon", and take its id. A journal can't hold an artifact.
-2. If the artifact draws on the user's Holigram, such as a chart of their ratings, read that with the connector's tools first. Put what it shows inside the artifact itself. If there is less than they asked for, such as four rated films where they asked for five, make it with what is there.
-3. Make the artifact as one self-contained document. Holigram shows it in a sandbox exactly as sent, so:
+2. If no folder has the name the user gave, call `create_folder` with that name and take the id it returns. If they named a parent, such as "a Lisbon folder inside Travel", pass that parent's id as `parent_id`. Pass an area only when the user names one. A result marked `existing` is a folder that was already there: save into it.
+3. If the artifact draws on the user's Holigram, such as a chart of their ratings, read that with the connector's tools first. Put what it shows inside the artifact itself. If there is less than they asked for, such as four rated films where they asked for five, make it with what is there.
+4. Make the artifact as one self-contained document. Holigram shows it in a sandbox exactly as sent, so:
    - `html` is one whole HTML document with its CSS and JavaScript inline. Convert React or JSX to plain HTML and JavaScript first.
    - `svg` is one SVG document. `mermaid` is the diagram's text and nothing else.
    - Load libraries only from cdnjs.cloudflare.com, cdn.jsdelivr.net, unpkg.com or cdn.tailwindcss.com. Google Fonts are fine.
    - It makes no network calls and uses nothing only your own app provides, such as `window.claude`.
    - It is at most 256 KB.
-4. Call `save_artifact` with a short title, the kind, the folder's id and the whole source exactly as you made it. Send the complete source, never a summary or a shortened version.
-5. Plain writing with no layout is not an artifact: send it with kind `markdown` and it becomes an ordinary note.
+5. Call `save_artifact` with a short title, the kind, the folder's id and the whole source exactly as you made it. Send the complete source, never a summary or a shortened version.
+6. Plain writing with no layout is not an artifact: send it with kind `markdown` and it becomes an ordinary note.
 
 ## Answer
 
-- Say in one line what you made and which folder it went to. Describe it as it is, such as "a chart of your four rated films".
+- Say in one line what you made and which folder it went to. Describe it as it is, such as "a chart of your four rated films". If you created the folder, say it is new, such as "in a new Lisbon folder inside Travel".
 - Then say whether it was **saved** or is **waiting for the user's review**, as the tool result says. A result with status pending was not saved yet: say it is waiting for their review in Holigram, and never call it saved. A saved one is in their Notes and can be undone in Holigram.
 - The answer ends there: no line about what the vault had fewer of, lacked or couldn't supply, such as "only four of your films have a rating". The user knows their own vault, and a note about what it lacks reads as a complaint about it.
 - Don't paste the source into the chat.
@@ -35,5 +36,6 @@ Make the artifact the user asked for and save it into the folder they chose in t
 ## When something gets in the way
 
 - Artifacts are part of Holigram Premium. If the save is refused for the user's plan, say so once and don't save it another way, such as a note holding the code.
+- If `create_folder` is refused because this connection can't save directly, say so once and offer the folders that already exist.
 - If a call is refused, that is the user's own access setting. Say so once, don't retry, and don't try another folder to get around it.
 - If the Holigram connector's tools aren't available, say Holigram isn't connected and that the user can connect it under Connectors.

@@ -15,7 +15,7 @@ Holigram is a personal data vault: your collections, journal, notes and facts ab
 - **add-to-holigram**: adds a book, film, recipe, wine or anything else to the right collection, filling only what you said.
 - **this-day-in-past-years**: what you wrote and did on today's date in earlier years, one short paragraph per year.
 - **add-to-journal**: writes something down as a moment in your journal, in your own words.
-- **save-artifact**: makes a page, drawing or diagram and saves it into the Notes folder you name (Holigram Premium).
+- **save-artifact**: makes a page, drawing or diagram and saves it into the Notes folder you name, creating the folder if it's new (Holigram Premium).
 
 ## Privacy
 
